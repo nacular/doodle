@@ -166,7 +166,7 @@ public abstract class ConvexPolygon: Polygon() {
 
     override fun intersects(rectangle: Rectangle): Boolean = TODO("not implemented")
 
-    private fun isLeft(line: Line, point: Point): Int = ((line.end.x - line.start.x) * (point.y - line.start.y) - (point.x - line.start.x) * (line.end.y - line.start.y)).toInt()
+    private fun isLeft(line: Line, point: Point): Double = (line.end.x - line.start.x) * (point.y - line.start.y) - (point.x - line.start.x) * (line.end.y - line.start.y)
 
     public companion object {
         public operator fun invoke(first: Point, second: Point, third: Point): ConvexPolygon {
