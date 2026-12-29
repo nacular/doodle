@@ -26,14 +26,14 @@ public open class Ellipse(public val center: Point, xRadius: Double, yRadius: Do
     public val xRadius: Double = max(0.0, xRadius)
     public val yRadius: Double = max(0.0, yRadius)
 
-    override val boundingRectangle: Rectangle by lazy { Rectangle(center.x - xRadius, center.y - yRadius, 2 * xRadius, 2 * yRadius) }
+    override val boundingRectangle: Rectangle by lazy { Rectangle(center.x - this.xRadius, center.y - this.yRadius, 2 * this.xRadius, 2 * this.yRadius) }
 
-    override val area: Double by lazy { PI * xRadius * yRadius }
+    override val area: Double by lazy { PI * this.xRadius * this.yRadius }
 
     override val empty: Boolean get() = area == 0.0
 
-    private val xRadius2 by lazy { xRadius.pow(2) }
-    private val yRadius2 by lazy { yRadius.pow(2) }
+    private val xRadius2 by lazy { this.xRadius.pow(2) }
+    private val yRadius2 by lazy { this.yRadius.pow(2) }
 
     override fun contains(point: Point): Boolean = (point - center).run { x.pow(2) / xRadius2 + y.pow(2) / yRadius2 <= 1 }
 

@@ -22,6 +22,16 @@ class EllipseTests {
     }
 
     @Test
+    fun `inset beyond a radius uses the clamped radius for geometry`() {
+        val ellipse = Ellipse(Point(10, 10), 2.0, 5.0).inset(3.0)
+
+        expect(0.0) { ellipse.area }
+        expect(true) { ellipse.empty }
+        expect(Rectangle(10, 8, 0, 4)) { ellipse.boundingRectangle }
+        expect(false) { ellipse.center in ellipse }
+    }
+
+    @Test
     fun `empty has area 0`() = expect(0.0) { Ellipse.Empty.area }
 
     @Test
