@@ -8,6 +8,16 @@ import kotlin.test.expect
  */
 class PolygonTests {
     @Test
+    fun `contains preserves fractional distances from edges in either winding order`() {
+        val triangle = ConvexPolygon(Point.Origin, Point(1, 0), Point(0, 1))
+
+        listOf(triangle, triangle.reversed()).forEach {
+            expect(true)  { Point(0.25, 0.25) in it }
+            expect(false) { Point(0.75, 0.75) in it }
+        }
+    }
+
+    @Test
     fun `bounding box is rect`() {
         val rect = Rectangle(10.0, 45.0, 67.8, 1809.3)
 
